@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafi Davis | Creative Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #1a1a2e;
+            --text-mid: #4a4a68;
+            --text-light: #8888a4;
+            --white: #FFFFFF;
+            --radius: 16px;
+            --radius-sm: 100px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(165deg, #f0e6f6 0%, #e8eaf6 30%, #e3f2fd 60%, #f5f0ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        a { color: var(--text); text-decoration: none; }
+
+        /* Hero */
+        .hero {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 80px 40px 56px;
+        }
+
+        .hero-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-mid);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 60px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 500;
+            color: #6C5CE7;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--text-mid);
+            max-width: 480px;
+            line-height: 1.75;
+            margin-bottom: 32px;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-mid);
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            padding: 9px 18px;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: var(--radius-sm);
+            transition: all 0.25s;
+        }
+
+        .pill:hover {
+            background: var(--white);
+            color: #6C5CE7;
+            border-color: rgba(108,92,231,0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(108,92,231,0.1);
+        }
+
+        .pill svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+        }
+
+        /* Sections */
+        .section {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        .section-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-intro {
+            font-size: 15px;
+            color: var(--text-mid);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        /* Video */
+        .video-row {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .video-row::-webkit-scrollbar { height: 0; }
+
+        .video-item {
+            flex: 0 0 190px;
+            scroll-snap-align: start;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-caption {
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-caption span {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .tool-pill {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #6C5CE7;
+            background: rgba(108,92,231,0.08);
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Project grid - varied layout */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
+            gap: 16px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .project-card:nth-child(1)::before { background: linear-gradient(90deg, #6C5CE7, #a29bfe); }
+        .project-card:nth-child(2)::before { background: linear-gradient(90deg, #00b894, #55efc4); }
+        .project-card:nth-child(3)::before { background: linear-gradient(90deg, #fd79a8, #e84393); }
+        .project-card:nth-child(4)::before { background: linear-gradient(90deg, #0984e3, #74b9ff); }
+        .project-card:nth-child(5)::before { background: linear-gradient(90deg, #fdcb6e, #f39c12); }
+        .project-card:nth-child(6)::before { background: linear-gradient(90deg, #e17055, #d63031); }
+
+        /* Make first card span 2 columns */
+        .project-card:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .project-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--text-mid);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+        .tag {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            background: rgba(0,0,0,0.04);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .card-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.04);
+            color: var(--text-mid);
+            font-size: 16px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .card-link:hover {
+            background: #6C5CE7;
+            color: white;
+        }
+
+        /* Skills */
+        .skills-bar {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 36px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .skill-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .skill-col ul { list-style: none; }
+
+        .skill-col li {
+            font-size: 13.5px;
+            color: var(--text-mid);
+            padding: 3px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 56px 24px 40px; }
+            .section { padding: 36px 24px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card:nth-child(1) { grid-column: span 1; }
+            .skills-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .video-item { flex: 0 0 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-name">Rafi Davis</div>
+        <h1>Design that bridges <em>tradition</em> and modernity.</h1>
+        <p class="hero-desc">Short-form video, visual infographics, and digital tools for Torah education. Based in Jerusalem.</p>
+        <div class="hero-links">
+            <a href="https://rafidavis.com" class="pill" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                rafidavis.com
+            </a>
+            <a href="https://torahframework.com" class="pill" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                TorahFramework.com
+            </a>
+            <a href="https://instagram.com/torahconcepts" class="pill" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg>
+                @torahconcepts
+            </a>
+        </div>
+    </section>
+
+    <!-- Video -->
+    <section class="section">
+        <div class="section-label">Short-Form Video</div>
+        <p class="section-intro">Cinematic reels I produced for Bnei Akiva UK across two seven-part series. Full pipeline: concept, script, voiceover, stock footage, edit, and captions.</p>
+        <div class="video-row">
+            <div class="video-item">
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/DIE9iNiNthr/embed" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-caption">
+                    <span>Bnei Akiva UK</span>
+                    <span class="tool-pill">CapCut</span>
+                </div>
+            </div>
+            <div class="video-item">
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/DIHlU02tepU/embed" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-caption">
+                    <span>Bnei Akiva UK</span>
+                    <span class="tool-pill">CapCut</span>
+                </div>
+            </div>
+            <div class="video-item">
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/DAeaJ_UI7zZ/embed" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-caption">
+                    <span>Bnei Akiva UK</span>
+                    <span class="tool-pill">Canva</span>
+                </div>
+            </div>
+            <div class="video-item">
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/DA1hqoKNYCt/embed" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-caption">
+                    <span>Bnei Akiva UK</span>
+                    <span class="tool-pill">Canva</span>
+                </div>
+            </div>
+            <div class="video-item">
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/C6DrZ7CsUW4/embed" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-caption">
+                    <span>Bnei Akiva UK</span>
+                    <span class="tool-pill">CapCut</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+        <div class="section-label">Projects</div>
+        <div class="project-grid">
+
+            <div class="project-card">
+                <h3>Torah Concepts</h3>
+                <p>Complex ideas, simple visuals. An Instagram carousel series turning dense Torah commentary into clean infographics. Currently running Rav Hirsch, with Rabbi Sacks in development.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Instagram</span>
+                        <span class="tag">Infographics</span>
+                        <span class="tag">Canva</span>
+                    </div>
+                    <a href="https://instagram.com/torahconcepts" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>TorahFramework.com</h3>
+                <p>Eight approaches to Jewish learning in one structured digital platform. Sefaria texts, interactive mapping, built with AI.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">AI-Built</span>
+                        <span class="tag">Sefaria</span>
+                    </div>
+                    <a href="https://torahframework.com" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Olat HaChodesh</h3>
+                <p>Bnei Akiva UK's first recurring print Torah publication in 40 years. Editorial pipeline end to end: commissioning, editing, design, proofing, distribution.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Print</span>
+                        <span class="tag">Editorial</span>
+                    </div>
+                    <a href="https://rafidavis.com" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Otzar Torah MiTzion</h3>
+                <p>Virtual library curating decades of educational content. Information architecture, WordPress build, content consistency.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">WordPress</span>
+                        <span class="tag">Library</span>
+                    </div>
+                    <a href="https://rafidavis.com" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Essentials of Judaism</h3>
+                <p>50+ recordings by Rav Reuven Taragin, transcribed and edited into articles for a Mosaica Press book.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Transcription</span>
+                        <span class="tag">Book</span>
+                    </div>
+                    <a href="https://rafidavis.com" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Bnei Akiva UK Rebrand</h3>
+                <p>Complete visual identity overhaul: brand book, social templates, print materials, event collateral.</p>
+                <div class="project-footer">
+                    <div class="tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Figma</span>
+                    </div>
+                    <a href="https://rafidavis.com" class="card-link" target="_blank">&rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+        <div class="section-label">Skills & Tools</div>
+        <div class="skills-bar">
+            <div class="skills-grid">
+                <div class="skill-col">
+                    <h4>Video</h4>
+                    <ul>
+                        <li>CapCut</li>
+                        <li>Canva Video</li>
+                        <li>Short-form reels</li>
+                        <li>Voiceover & captions</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h4>Design</h4>
+                    <ul>
+                        <li>Canva</li>
+                        <li>Figma</li>
+                        <li>Infographics</li>
+                        <li>Print layout</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h4>Writing</h4>
+                    <ul>
+                        <li>Copywriting & hooks</li>
+                        <li>Transcription</li>
+                        <li>SEO (Yoast certified)</li>
+                        <li>Torah content editing</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h4>Digital</h4>
+                    <ul>
+                        <li>WordPress</li>
+                        <li>Social media</li>
+                        <li>AI (Claude, GPT, Gemini)</li>
+                        <li>Google Suite</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
